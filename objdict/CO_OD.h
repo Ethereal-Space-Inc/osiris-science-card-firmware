@@ -35,7 +35,7 @@
 
    typedef domain_t     DOMAIN;
 
-   #ifndef timeOfDay_t
+    #ifndef timeOfDay_t
     typedef union {
         unsigned long long ullValue;
         struct {
@@ -45,15 +45,15 @@
             unsigned reserved2:16;
         };
     }timeOfDay_t;
-#endif
+    #endif
 
     typedef timeOfDay_t TIME_OF_DAY;
     typedef timeOfDay_t TIME_DIFFERENCE;
 /*******************************************************************************
    FILE INFO:
-      FileName:     _osiris_science_card.eds
+      FileName:     osiris_science_card.xdd
       FileVersion:  
-      CreationTime: 05:07PM
+      CreationTime: 4:07PM
       CreationDate: 07-06-2026
       CreatedBy:    
 *******************************************************************************/
@@ -61,7 +61,7 @@
 
 /*******************************************************************************
    DEVICE INFO:
-      VendorName:     PSAS
+      VendorName:     ESI
       VendorNumber:   0
       ProductName:    Osiris Science Card
       ProductNumber:  0
@@ -83,7 +83,7 @@
   #define CO_NODE_GUARDING_SLAVE         0   //NG Slave
   #define CO_NODE_GUARDING_MASTER        0   //NG Master
   #define CO_NO_RPDO                     1   //Associated objects: 14xx, 16xx
-  #define CO_NO_TPDO                     2   //Associated objects: 18xx, 1Axx
+  #define CO_NO_TPDO                     1   //Associated objects: 18xx, 1Axx
   #define CO_NO_NMT_MASTER               0
   #define CO_NO_TRACE                    0
 
@@ -91,7 +91,7 @@
 /*******************************************************************************
    OBJECT DICTIONARY
 *******************************************************************************/
-   #define CO_OD_NoOfElements             36
+   #define CO_OD_NoOfElements             34
 
 
 /*******************************************************************************
@@ -111,41 +111,40 @@
                UNSIGNED8      node_id_od_sdo_client;
                }              OD_SDOServerParameter_t;
 /*1400      */ typedef struct {
-               UNSIGNED8      highest_index_supported;
-               UNSIGNED32     cob_id;
-               UNSIGNED8      transmission_type;
-               UNSIGNED16     event_timer;
+               UNSIGNED8      highestSubIndexSupported;
+               UNSIGNED32     COB_IDUsedByRPDO;
+               UNSIGNED8      transmissionType;
                }              OD_RPDOCommunicationParameter_t;
 /*1600      */ typedef struct {
-               UNSIGNED8      highest_index_supported;
-               UNSIGNED32     mapping_object_1;
-               UNSIGNED32     mapping_object_2;
-               UNSIGNED32     mapping_object_3;
-               UNSIGNED32     mapping_object_4;
-               UNSIGNED32     mapping_object_5;
-               UNSIGNED32     mapping_object_6;
-               UNSIGNED32     mapping_object_7;
-               UNSIGNED32     mapping_object_8;
+               UNSIGNED8      numberOfMappedApplicationObjectsInPDO;
+               UNSIGNED32     applicationObject1;
+               UNSIGNED32     applicationObject2;
+               UNSIGNED32     applicationObject3;
+               UNSIGNED32     applicationObject4;
+               UNSIGNED32     applicationObject5;
+               UNSIGNED32     applicationObject6;
+               UNSIGNED32     applicationObject7;
+               UNSIGNED32     applicationObject8;
                }              OD_RPDOMappingParameter_t;
 /*1800      */ typedef struct {
-               UNSIGNED8      highest_index_supported;
-               UNSIGNED32     cob_id;
-               UNSIGNED8      transmission_type;
-               UNSIGNED16     inhibit_time;
+               UNSIGNED8      highestSubIndexSupported;
+               UNSIGNED32     COB_IDUsedByTPDO;
+               UNSIGNED8      transmissionType;
+               UNSIGNED16     inhibitTime;
                UNSIGNED8      compatibilityEntry;
-               UNSIGNED16     event_timer;
-               UNSIGNED8      sync_start_value;
+               UNSIGNED16     eventTimer;
+               UNSIGNED8      SYNCStartValue;
                }              OD_TPDOCommunicationParameter_t;
 /*1A00      */ typedef struct {
-               UNSIGNED8      highest_index_supported;
-               UNSIGNED32     mapping_object_1;
-               UNSIGNED32     mapping_object_2;
-               UNSIGNED32     mapping_object_3;
-               UNSIGNED32     mapping_object_4;
-               UNSIGNED32     mapping_object_5;
-               UNSIGNED32     mapping_object_6;
-               UNSIGNED32     mapping_object_7;
-               UNSIGNED32     mapping_object_8;
+               UNSIGNED8      numberOfMappedApplicationObjectsInPDO;
+               UNSIGNED32     applicationObject1;
+               UNSIGNED32     applicationObject2;
+               UNSIGNED32     applicationObject3;
+               UNSIGNED32     applicationObject4;
+               UNSIGNED32     applicationObject5;
+               UNSIGNED32     applicationObject6;
+               UNSIGNED32     applicationObject7;
+               UNSIGNED32     applicationObject8;
                }              OD_TPDOMappingParameter_t;
 /*3002      */ typedef struct {
                UNSIGNED8      highest_index_supported;
@@ -162,14 +161,10 @@
                }              OD_system_t;
 /*4001      */ typedef struct {
                UNSIGNED8      highest_index_supported;
-               UNSIGNED8      enabled;
-               UNSIGNED8      powerup_state;
-               UNSIGNED8      ocxo_gpio_state;
-               UNSIGNED32     ocxo_boot_timeout;
-               UNSIGNED8      sep_gpio_state;
-               UNSIGNED32     sep_boot_timeout;
-               UNSIGNED8      pico_gpio_state;
-               UNSIGNED32     pico_boot_timeout;
+               UNSIGNED8      oxco_power;
+               UNSIGNED8      sep_power;
+               UNSIGNED8      pico_power;
+               UNSIGNED8      lna_power;
                UNSIGNED8      pico_boot_mode;
                }              OD_powerup_t;
 
@@ -252,70 +247,45 @@
         #define OD_1400_RPDOCommunicationParameter                  0x1400
 
         #define OD_1400_0_RPDOCommunicationParameter_maxSubIndex    0
-        #define OD_1400_1_RPDOCommunicationParameter_cob_id         1
-        #define OD_1400_2_RPDOCommunicationParameter_transmission_type 2
-        #define OD_1400_5_RPDOCommunicationParameter_event_timer    5
+        #define OD_1400_1_RPDOCommunicationParameter_COB_IDUsedByRPDO 1
+        #define OD_1400_2_RPDOCommunicationParameter_transmissionType 2
 
 /*1600 */
         #define OD_1600_RPDOMappingParameter                        0x1600
 
         #define OD_1600_0_RPDOMappingParameter_maxSubIndex          0
-        #define OD_1600_1_RPDOMappingParameter_mapping_object_1     1
-        #define OD_1600_2_RPDOMappingParameter_mapping_object_2     2
-        #define OD_1600_3_RPDOMappingParameter_mapping_object_3     3
-        #define OD_1600_4_RPDOMappingParameter_mapping_object_4     4
-        #define OD_1600_5_RPDOMappingParameter_mapping_object_5     5
-        #define OD_1600_6_RPDOMappingParameter_mapping_object_6     6
-        #define OD_1600_7_RPDOMappingParameter_mapping_object_7     7
-        #define OD_1600_8_RPDOMappingParameter_mapping_object_8     8
+        #define OD_1600_1_RPDOMappingParameter_applicationObject1   1
+        #define OD_1600_2_RPDOMappingParameter_applicationObject2   2
+        #define OD_1600_3_RPDOMappingParameter_applicationObject3   3
+        #define OD_1600_4_RPDOMappingParameter_applicationObject4   4
+        #define OD_1600_5_RPDOMappingParameter_applicationObject5   5
+        #define OD_1600_6_RPDOMappingParameter_applicationObject6   6
+        #define OD_1600_7_RPDOMappingParameter_applicationObject7   7
+        #define OD_1600_8_RPDOMappingParameter_applicationObject8   8
 
 /*1800 */
         #define OD_1800_TPDOCommunicationParameter                  0x1800
 
         #define OD_1800_0_TPDOCommunicationParameter_maxSubIndex    0
-        #define OD_1800_1_TPDOCommunicationParameter_cob_id         1
-        #define OD_1800_2_TPDOCommunicationParameter_transmission_type 2
-        #define OD_1800_3_TPDOCommunicationParameter_inhibit_time   3
+        #define OD_1800_1_TPDOCommunicationParameter_COB_IDUsedByTPDO 1
+        #define OD_1800_2_TPDOCommunicationParameter_transmissionType 2
+        #define OD_1800_3_TPDOCommunicationParameter_inhibitTime    3
         #define OD_1800_4_TPDOCommunicationParameter_compatibilityEntry 4
-        #define OD_1800_5_TPDOCommunicationParameter_event_timer    5
-        #define OD_1800_6_TPDOCommunicationParameter_sync_start_value 6
-
-/*1801 */
-        #define OD_1801_TPDOCommunicationParameter                  0x1801
-
-        #define OD_1801_0_TPDOCommunicationParameter_maxSubIndex    0
-        #define OD_1801_1_TPDOCommunicationParameter_cob_id         1
-        #define OD_1801_2_TPDOCommunicationParameter_transmission_type 2
-        #define OD_1801_3_TPDOCommunicationParameter_inhibit_time   3
-        #define OD_1801_4_TPDOCommunicationParameter_compatibilityEntry 4
-        #define OD_1801_5_TPDOCommunicationParameter_event_timer    5
-        #define OD_1801_6_TPDOCommunicationParameter_sync_start_value 6
+        #define OD_1800_5_TPDOCommunicationParameter_eventTimer     5
+        #define OD_1800_6_TPDOCommunicationParameter_SYNCStartValue 6
 
 /*1A00 */
         #define OD_1A00_TPDOMappingParameter                        0x1A00
 
         #define OD_1A00_0_TPDOMappingParameter_maxSubIndex          0
-        #define OD_1A00_1_TPDOMappingParameter_mapping_object_1     1
-        #define OD_1A00_2_TPDOMappingParameter_mapping_object_2     2
-        #define OD_1A00_3_TPDOMappingParameter_mapping_object_3     3
-        #define OD_1A00_4_TPDOMappingParameter_mapping_object_4     4
-        #define OD_1A00_5_TPDOMappingParameter_mapping_object_5     5
-        #define OD_1A00_6_TPDOMappingParameter_mapping_object_6     6
-        #define OD_1A00_7_TPDOMappingParameter_mapping_object_7     7
-        #define OD_1A00_8_TPDOMappingParameter_mapping_object_8     8
-
-/*1A01 */
-        #define OD_1A01_TPDOMappingParameter                        0x1A01
-
-        #define OD_1A01_0_TPDOMappingParameter_maxSubIndex          0
-        #define OD_1A01_1_TPDOMappingParameter_mapping_object_1     1
-        #define OD_1A01_2_TPDOMappingParameter_mapping_object_2     2
-        #define OD_1A01_3_TPDOMappingParameter_mapping_object_3     3
-        #define OD_1A01_4_TPDOMappingParameter_mapping_object_4     4
-        #define OD_1A01_5_TPDOMappingParameter_mapping_object_5     5
-        #define OD_1A01_6_TPDOMappingParameter_mapping_object_6     6
-        #define OD_1A01_7_TPDOMappingParameter_mapping_object_7     7
-        #define OD_1A01_8_TPDOMappingParameter_mapping_object_8     8
+        #define OD_1A00_1_TPDOMappingParameter_applicationObject1   1
+        #define OD_1A00_2_TPDOMappingParameter_applicationObject2   2
+        #define OD_1A00_3_TPDOMappingParameter_applicationObject3   3
+        #define OD_1A00_4_TPDOMappingParameter_applicationObject4   4
+        #define OD_1A00_5_TPDOMappingParameter_applicationObject5   5
+        #define OD_1A00_6_TPDOMappingParameter_applicationObject6   6
+        #define OD_1A00_7_TPDOMappingParameter_applicationObject7   7
+        #define OD_1A00_8_TPDOMappingParameter_applicationObject8   8
 
 /*1F50 */
         #define OD_1F50_program_data                                0x1F50
@@ -380,21 +350,17 @@
         #define OD_3009_board_id                                    0x3009
 
 /*4000 */
-        #define OD_4000_status                                      0x4000
+        #define OD_4000_instrument_power                            0x4000
 
 /*4001 */
         #define OD_4001_powerup                                     0x4001
 
         #define OD_4001_0_powerup_maxSubIndex                       0
-        #define OD_4001_1_powerup_enabled                           1
-        #define OD_4001_2_powerup_powerup_state                     2
-        #define OD_4001_3_powerup_ocxo_gpio_state                   3
-        #define OD_4001_4_powerup_ocxo_boot_timeout                 4
-        #define OD_4001_5_powerup_sep_gpio_state                    5
-        #define OD_4001_6_powerup_sep_boot_timeout                  6
-        #define OD_4001_7_powerup_pico_gpio_state                   7
-        #define OD_4001_8_powerup_pico_boot_timeout                 8
-        #define OD_4001_9_powerup_pico_boot_mode                    9
+        #define OD_4001_1_powerup_oxco_power                        1
+        #define OD_4001_2_powerup_sep_power                         2
+        #define OD_4001_3_powerup_pico_power                        3
+        #define OD_4001_4_powerup_lna_power                         4
+        #define OD_4001_5_powerup_pico_boot_mode                    5
 
 /*4002 */
         #define OD_4002_instrument_current                          0x4002
@@ -433,23 +399,9 @@ struct sCO_OD_RAM{
 /*3002      */ OD_versions_t   versions;
 /*3003      */ OD_system_t     system;
 /*3009      */ UNSIGNED8      board_id;
-/*4000      */ UNSIGNED8      status;
+/*4000      */ UNSIGNED8      instrument_power;
 /*4001      */ OD_powerup_t    powerup;
 /*4002      */ UNSIGNED16     instrument_current;
-
-               UNSIGNED32     LastWord;
-};
-
-/***** Structure for PERSIST_COMM variables ********************************************/
-struct sCO_OD_PERSIST_COMM{
-               UNSIGNED32     FirstWord;
-
-/*1016      */ UNSIGNED32      consumerHeartbeatTime[1];
-/*1029      */ UNSIGNED8       errorBehavior[1];
-/*1400      */ OD_RPDOCommunicationParameter_t RPDOCommunicationParameter[1];
-/*1600      */ OD_RPDOMappingParameter_t RPDOMappingParameter[1];
-/*1800      */ OD_TPDOCommunicationParameter_t TPDOCommunicationParameter[2];
-/*1A00      */ OD_TPDOMappingParameter_t TPDOMappingParameter[2];
 
                UNSIGNED32     LastWord;
 };
@@ -470,14 +422,28 @@ struct sCO_OD_EEPROM{
                UNSIGNED32     LastWord;
 };
 
+/***** Structure for PERSIST_COMM variables ********************************************/
+struct sCO_OD_PERSIST_COMM{
+               UNSIGNED32     FirstWord;
+
+/*1016      */ UNSIGNED32      consumerHeartbeatTime[1];
+/*1029      */ UNSIGNED8       errorBehavior[1];
+/*1400      */ OD_RPDOCommunicationParameter_t RPDOCommunicationParameter[1];
+/*1600      */ OD_RPDOMappingParameter_t RPDOMappingParameter[1];
+/*1800      */ OD_TPDOCommunicationParameter_t TPDOCommunicationParameter[1];
+/*1A00      */ OD_TPDOMappingParameter_t TPDOMappingParameter[1];
+
+               UNSIGNED32     LastWord;
+};
+
 /***** Declaration of Object Dictionary variables *****************************/
 extern struct sCO_OD_RAM CO_OD_RAM;
-
-extern struct sCO_OD_PERSIST_COMM CO_OD_PERSIST_COMM;
 
 extern struct sCO_OD_ROM CO_OD_ROM;
 
 extern struct sCO_OD_EEPROM CO_OD_EEPROM;
+
+extern struct sCO_OD_PERSIST_COMM CO_OD_PERSIST_COMM;
 
 /*******************************************************************************
    ALIASES FOR OBJECT DICTIONARY VARIABLES
@@ -629,8 +595,8 @@ extern struct sCO_OD_EEPROM CO_OD_EEPROM;
         #define OD_board_id                                         CO_OD_RAM.board_id
 
 /*4000, Data Type: UNSIGNED8 */
-        #define OD_status_idx                                       0x4000
-        #define OD_status                                           CO_OD_RAM.status
+        #define OD_instrument_power_idx                             0x4000
+        #define OD_instrument_power                                 CO_OD_RAM.instrument_power
 
 /*4001, Data Type: powerup_t */
         #define OD_powerup_idx                                      0x4001

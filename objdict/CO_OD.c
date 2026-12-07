@@ -57,25 +57,8 @@ struct sCO_OD_RAM CO_OD_RAM = {
 /*3003*/ {0x8L, 0x0L, 0x0000L, 0x0, 0x00},
 /*3009*/ 0x0L,
 /*4000*/ 0x0L,
-/*4001*/ {0x9L, 0x0L, 0x0L, 0x0L, 0x0000L, 0x0L, 0x0000L, 0x0L, 0x0000L, 0x1L},
+/*4001*/ {0x5L, 0x0L, 0x0L, 0x0L, 0x0L, 0x1L},
 /*4002*/ 0x00,
-
-           CO_OD_FIRST_LAST_WORD,
-};
-
-
-/***** Definition for PERSIST_COMM variables *******************************************/
-struct sCO_OD_PERSIST_COMM CO_OD_PERSIST_COMM = {
-           CO_OD_FIRST_LAST_WORD,
-
-/*1016*/ {0x0000L},
-/*1029*/ {0x0L},
-/*1400*/ {{0x5L, 0x0180L, 0xFEL, 0x00}},
-/*1600*/ {{0x1L, 0x20100040L, 0x0000L, 0x0000L, 0x0000L, 0x0000L, 0x0000L, 0x0000L, 0x0000L}},
-/*1800*/ {{0x6L, 0x01F0L, 0xFEL, 0x00, 0x0L, 0x2710, 0x0L},
-/*1801*/ {0x6L, 0x02F0L, 0xFEL, 0x00, 0x0L, 0x2710, 0x0L}},
-/*1A00*/ {{0x6L, 0x40000008L, 0x40010108L, 0x40010208L, 0x40010308L, 0x40010508L, 0x40010708L, 0x0000L, 0x0000L},
-/*1A01*/ {0x1L, 0x40020010L, 0x0000L, 0x0000L, 0x0000L, 0x0000L, 0x0000L, 0x0000L, 0x0000L}},
 
            CO_OD_FIRST_LAST_WORD,
 };
@@ -94,6 +77,21 @@ struct sCO_OD_ROM CO_OD_ROM = {
 struct sCO_OD_EEPROM CO_OD_EEPROM = {
            CO_OD_FIRST_LAST_WORD,
 
+
+           CO_OD_FIRST_LAST_WORD,
+};
+
+
+/***** Definition for PERSIST_COMM variables *******************************************/
+struct sCO_OD_PERSIST_COMM CO_OD_PERSIST_COMM = {
+           CO_OD_FIRST_LAST_WORD,
+
+/*1016*/ {0x0000L},
+/*1029*/ {0x0L},
+/*1400*/ {{0x2L, 0x0180L, 0xFEL}},
+/*1600*/ {{0x1L, 0x20100040L, 0x0000L, 0x0000L, 0x0000L, 0x0000L, 0x0000L, 0x0000L, 0x0000L}},
+/*1800*/ {{0x6L, 0x01F0L, 0xFEL, 0x00, 0x0L, 0x2710, 0x0L}},
+/*1A00*/ {{0x6L, 0x40000008L, 0x40010108L, 0x40010208L, 0x40010308L, 0x40010408L, 0x40010508L, 0x0000L, 0x0000L}},
 
            CO_OD_FIRST_LAST_WORD,
 };
@@ -121,67 +119,44 @@ struct sCO_OD_EEPROM CO_OD_EEPROM = {
            {(void*)&CO_OD_RAM.SDOServerParameter[0].node_id_od_sdo_client, 0x36, 0x1 },
 };
 
-/*0x1400*/ const CO_OD_entryRecord_t OD_record1400[4] = {
-           {(void*)&CO_OD_PERSIST_COMM.RPDOCommunicationParameter[0].highest_index_supported, 0x07, 0x1 },
-           {(void*)&CO_OD_PERSIST_COMM.RPDOCommunicationParameter[0].cob_id, 0x87, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.RPDOCommunicationParameter[0].transmission_type, 0x07, 0x1 },
-           {(void*)&CO_OD_PERSIST_COMM.RPDOCommunicationParameter[0].event_timer, 0x87, 0x2 },
+/*0x1400*/ const CO_OD_entryRecord_t OD_record1400[3] = {
+           {(void*)&CO_OD_PERSIST_COMM.RPDOCommunicationParameter[0].highestSubIndexSupported, 0x07, 0x1 },
+           {(void*)&CO_OD_PERSIST_COMM.RPDOCommunicationParameter[0].COB_IDUsedByRPDO, 0x8F, 0x4 },
+           {(void*)&CO_OD_PERSIST_COMM.RPDOCommunicationParameter[0].transmissionType, 0x0F, 0x1 },
 };
 
 /*0x1600*/ const CO_OD_entryRecord_t OD_record1600[9] = {
-           {(void*)&CO_OD_PERSIST_COMM.RPDOMappingParameter[0].highest_index_supported, 0x07, 0x1 },
-           {(void*)&CO_OD_PERSIST_COMM.RPDOMappingParameter[0].mapping_object_1, 0x87, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.RPDOMappingParameter[0].mapping_object_2, 0x8F, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.RPDOMappingParameter[0].mapping_object_3, 0x8F, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.RPDOMappingParameter[0].mapping_object_4, 0x8F, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.RPDOMappingParameter[0].mapping_object_5, 0x8F, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.RPDOMappingParameter[0].mapping_object_6, 0x8F, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.RPDOMappingParameter[0].mapping_object_7, 0x8F, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.RPDOMappingParameter[0].mapping_object_8, 0x8F, 0x4 },
+           {(void*)&CO_OD_PERSIST_COMM.RPDOMappingParameter[0].numberOfMappedApplicationObjectsInPDO, 0x0F, 0x1 },
+           {(void*)&CO_OD_PERSIST_COMM.RPDOMappingParameter[0].applicationObject1, 0x8F, 0x4 },
+           {(void*)&CO_OD_PERSIST_COMM.RPDOMappingParameter[0].applicationObject2, 0x8F, 0x4 },
+           {(void*)&CO_OD_PERSIST_COMM.RPDOMappingParameter[0].applicationObject3, 0x8F, 0x4 },
+           {(void*)&CO_OD_PERSIST_COMM.RPDOMappingParameter[0].applicationObject4, 0x8F, 0x4 },
+           {(void*)&CO_OD_PERSIST_COMM.RPDOMappingParameter[0].applicationObject5, 0x8F, 0x4 },
+           {(void*)&CO_OD_PERSIST_COMM.RPDOMappingParameter[0].applicationObject6, 0x8F, 0x4 },
+           {(void*)&CO_OD_PERSIST_COMM.RPDOMappingParameter[0].applicationObject7, 0x8F, 0x4 },
+           {(void*)&CO_OD_PERSIST_COMM.RPDOMappingParameter[0].applicationObject8, 0x8F, 0x4 },
 };
 
 /*0x1800*/ const CO_OD_entryRecord_t OD_record1800[7] = {
-           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[0].highest_index_supported, 0x07, 0x1 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[0].cob_id, 0x87, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[0].transmission_type, 0x07, 0x1 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[0].inhibit_time, 0x87, 0x2 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[0].compatibilityEntry, 0x07, 0x1 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[0].event_timer, 0x8F, 0x2 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[0].sync_start_value, 0x07, 0x1 },
-};
-
-/*0x1801*/ const CO_OD_entryRecord_t OD_record1801[7] = {
-           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[1].highest_index_supported, 0x07, 0x1 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[1].cob_id, 0x87, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[1].transmission_type, 0x07, 0x1 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[1].inhibit_time, 0x87, 0x2 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[1].compatibilityEntry, 0x07, 0x1 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[1].event_timer, 0x8F, 0x2 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[1].sync_start_value, 0x07, 0x1 },
+           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[0].highestSubIndexSupported, 0x07, 0x1 },
+           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[0].COB_IDUsedByTPDO, 0x8F, 0x4 },
+           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[0].transmissionType, 0x0F, 0x1 },
+           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[0].inhibitTime, 0x8F, 0x2 },
+           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[0].compatibilityEntry, 0x0F, 0x1 },
+           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[0].eventTimer, 0x8F, 0x2 },
+           {(void*)&CO_OD_PERSIST_COMM.TPDOCommunicationParameter[0].SYNCStartValue, 0x0F, 0x1 },
 };
 
 /*0x1A00*/ const CO_OD_entryRecord_t OD_record1A00[9] = {
-           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[0].highest_index_supported, 0x07, 0x1 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[0].mapping_object_1, 0x87, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[0].mapping_object_2, 0x87, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[0].mapping_object_3, 0x87, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[0].mapping_object_4, 0x87, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[0].mapping_object_5, 0x87, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[0].mapping_object_6, 0x87, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[0].mapping_object_7, 0x8F, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[0].mapping_object_8, 0x8F, 0x4 },
-};
-
-/*0x1A01*/ const CO_OD_entryRecord_t OD_record1A01[9] = {
-           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[1].highest_index_supported, 0x07, 0x1 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[1].mapping_object_1, 0x87, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[1].mapping_object_2, 0x8F, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[1].mapping_object_3, 0x8F, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[1].mapping_object_4, 0x8F, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[1].mapping_object_5, 0x8F, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[1].mapping_object_6, 0x8F, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[1].mapping_object_7, 0x8F, 0x4 },
-           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[1].mapping_object_8, 0x8F, 0x4 },
+           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[0].numberOfMappedApplicationObjectsInPDO, 0x0F, 0x1 },
+           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[0].applicationObject1, 0x8F, 0x4 },
+           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[0].applicationObject2, 0x8F, 0x4 },
+           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[0].applicationObject3, 0x8F, 0x4 },
+           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[0].applicationObject4, 0x8F, 0x4 },
+           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[0].applicationObject5, 0x8F, 0x4 },
+           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[0].applicationObject6, 0x8F, 0x4 },
+           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[0].applicationObject7, 0x8F, 0x4 },
+           {(void*)&CO_OD_PERSIST_COMM.TPDOMappingParameter[0].applicationObject8, 0x8F, 0x4 },
 };
 
 /*0x3002*/ const CO_OD_entryRecord_t OD_record3002[4] = {
@@ -199,16 +174,12 @@ struct sCO_OD_EEPROM CO_OD_EEPROM = {
            {(void*)&CO_OD_RAM.system.vrefint, 0xB6, 0x2 },
 };
 
-/*0x4001*/ const CO_OD_entryRecord_t OD_record4001[10] = {
+/*0x4001*/ const CO_OD_entryRecord_t OD_record4001[6] = {
            {(void*)&CO_OD_RAM.powerup.highest_index_supported, 0x06, 0x1 },
-           {(void*)&CO_OD_RAM.powerup.enabled, 0x3E, 0x1 },
-           {(void*)&CO_OD_RAM.powerup.powerup_state, 0x3E, 0x1 },
-           {(void*)&CO_OD_RAM.powerup.ocxo_gpio_state, 0x36, 0x1 },
-           {(void*)&CO_OD_RAM.powerup.ocxo_boot_timeout, 0xB6, 0x4 },
-           {(void*)&CO_OD_RAM.powerup.sep_gpio_state, 0x36, 0x1 },
-           {(void*)&CO_OD_RAM.powerup.sep_boot_timeout, 0xB6, 0x4 },
-           {(void*)&CO_OD_RAM.powerup.pico_gpio_state, 0x36, 0x1 },
-           {(void*)&CO_OD_RAM.powerup.pico_boot_timeout, 0xB6, 0x4 },
+           {(void*)&CO_OD_RAM.powerup.oxco_power, 0x3E, 0x1 },
+           {(void*)&CO_OD_RAM.powerup.sep_power, 0x3E, 0x1 },
+           {(void*)&CO_OD_RAM.powerup.pico_power, 0x3E, 0x1 },
+           {(void*)&CO_OD_RAM.powerup.lna_power, 0x3E, 0x1 },
            {(void*)&CO_OD_RAM.powerup.pico_boot_mode, 0x3E, 0x1 },
 };
 
@@ -218,28 +189,26 @@ struct sCO_OD_EEPROM CO_OD_EEPROM = {
 const CO_OD_entry_t CO_OD[CO_OD_NoOfElements] = {
 {0x1000, 0x00, 0xB6,  4, (void*)&CO_OD_RAM.device_type},
 {0x1001, 0x00, 0x36,  1, (void*)&CO_OD_RAM.errorRegister},
-{0x1003, 0x08, 0x8A,  4, (void*)&CO_OD_RAM.preDefinedErrorField[0]},
+{0x1003, 0x08, 0xBE,  4, (void*)&CO_OD_RAM.preDefinedErrorField[0]},
 {0x1005, 0x00, 0xBE,  4, (void*)&CO_OD_RAM.COB_ID_SYNCMessage},
 {0x1006, 0x00, 0xBE,  4, (void*)&CO_OD_RAM.communicationCyclePeriod},
 {0x1007, 0x00, 0x8E,  4, (void*)&CO_OD_RAM.synchronousWindowLength},
 {0x1014, 0x00, 0xBE,  4, (void*)&CO_OD_RAM.cob_id_emergency_message},
 {0x1015, 0x00, 0xBE,  2, (void*)&CO_OD_RAM.inhibitTimeEMCY},
-{0x1016, 0x01, 0x83,  4, (void*)&CO_OD_PERSIST_COMM.consumerHeartbeatTime[0]},
+{0x1016, 0x01, 0x8F,  4, (void*)&CO_OD_PERSIST_COMM.consumerHeartbeatTime[0]},
 {0x1017, 0x00, 0xBE,  2, (void*)&CO_OD_RAM.producerHeartbeatTime},
 {0x1018, 0x04, 0x00,  0, (void*)&OD_record1018},
 {0x1019, 0x00, 0x0E,  1, (void*)&CO_OD_RAM.synchronousCounterOverflowValue},
-{0x1029, 0x01, 0x83,  4, (void*)&CO_OD_PERSIST_COMM.errorBehavior[0]},
+{0x1029, 0x01, 0x0F,  1, (void*)&CO_OD_PERSIST_COMM.errorBehavior[0]},
 {0x1200, 0x03, 0x00,  0, (void*)&OD_record1200},
-{0x1400, 0x03, 0x00,  0, (void*)&OD_record1400},
+{0x1400, 0x02, 0x00,  0, (void*)&OD_record1400},
 {0x1600, 0x08, 0x00,  0, (void*)&OD_record1600},
 {0x1800, 0x06, 0x00,  0, (void*)&OD_record1800},
-{0x1801, 0x06, 0x00,  0, (void*)&OD_record1801},
 {0x1A00, 0x08, 0x00,  0, (void*)&OD_record1A00},
-{0x1A01, 0x08, 0x00,  0, (void*)&OD_record1A01},
-{0x1F50, 0x01, 0x82,  4, (void*)&CO_OD_RAM.program_data[0]},
-{0x1F51, 0x01, 0x82,  4, (void*)&CO_OD_RAM.program_control[0]},
-{0x1F56, 0x01, 0x82,  4, (void*)&CO_OD_RAM.program_software_identification[0]},
-{0x1F57, 0x01, 0x82,  4, (void*)&CO_OD_RAM.flash_status_identification[0]},
+{0x1F50, 0x01, 0x0E,  0, (void*)0},
+{0x1F51, 0x01, 0x3E,  1, (void*)&CO_OD_RAM.program_control[0]},
+{0x1F56, 0x01, 0xBE,  4, (void*)&CO_OD_RAM.program_software_identification[0]},
+{0x1F57, 0x01, 0xBE,  4, (void*)&CO_OD_RAM.flash_status_identification[0]},
 {0x1F80, 0x00, 0x8E,  4, (void*)&CO_OD_RAM.NMTStartup},
 {0x2010, 0x00, 0xBE,  8, (void*)&CO_OD_RAM.scet},
 {0x2011, 0x00, 0xBE,  8, (void*)&CO_OD_RAM.utc},
@@ -249,8 +218,8 @@ const CO_OD_entry_t CO_OD[CO_OD_NoOfElements] = {
 {0x3002, 0x03, 0x00,  0, (void*)&OD_record3002},
 {0x3003, 0x04, 0x00,  0, (void*)&OD_record3003},
 {0x3009, 0x00, 0x36,  1, (void*)&CO_OD_RAM.board_id},
-{0x4000, 0x00, 0x36,  1, (void*)&CO_OD_RAM.status},
-{0x4001, 0x09, 0x00,  0, (void*)&OD_record4001},
+{0x4000, 0x00, 0x3E,  1, (void*)&CO_OD_RAM.instrument_power},
+{0x4001, 0x05, 0x00,  0, (void*)&OD_record4001},
 {0x4002, 0x00, 0xB6,  2, (void*)&CO_OD_RAM.instrument_current},
 };
 // clang-format on

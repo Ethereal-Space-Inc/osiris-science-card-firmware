@@ -16,17 +16,27 @@ properties:
     required: true
     description: GPIO input or output.
 
-  ocxo_no_en_gpios:
+  ocxo_en_gpios:
     type: phandle-array
     required: true
     description: GPIO input or output.
 
-  sep_no_en_gpios:
+  sep_en_gpios:
     type: phandle-array
     required: true
     description: GPIO input or output.
 
-  pico_no_en_gpios:
+  pico_en_gpios:
+    type: phandle-array
+    required: true
+    description: GPIO input or output.
+
+  lna_en_gpios:
+    type: phandle-array
+    required: true
+    description: GPIO input or output.
+
+  inst_pwr_gpios:
     type: phandle-array
     required: true
     description: GPIO input or output.

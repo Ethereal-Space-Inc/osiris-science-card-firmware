@@ -35,9 +35,11 @@ extern const k_tid_t osiris_id;
 #define BP_NODE DT_NODELABEL(scigpios)
 static const struct gpio_dt_spec btldin_0 = GPIO_DT_SPEC_GET(BP_NODE, btldin_0_gpios);
 static const struct gpio_dt_spec btldin_1 = GPIO_DT_SPEC_GET(BP_NODE, btldin_1_gpios);
-static const struct gpio_dt_spec ocxo_nen = GPIO_DT_SPEC_GET(BP_NODE, ocxo_no_en_gpios);
-static const struct gpio_dt_spec sep_nen = GPIO_DT_SPEC_GET(BP_NODE, sep_no_en_gpios);
-static const struct gpio_dt_spec pico_nen = GPIO_DT_SPEC_GET(BP_NODE, pico_no_en_gpios);
+static const struct gpio_dt_spec inst_pwr = GPIO_DT_SPEC_GET(BP_NODE, inst_pwr_gpios);
+static const struct gpio_dt_spec ocxo_en = GPIO_DT_SPEC_GET(BP_NODE, ocxo_en_gpios);
+static const struct gpio_dt_spec sep_en = GPIO_DT_SPEC_GET(BP_NODE, sep_en_gpios);
+static const struct gpio_dt_spec pico_en = GPIO_DT_SPEC_GET(BP_NODE, pico_en_gpios);
+static const struct gpio_dt_spec lna_en = GPIO_DT_SPEC_GET(BP_NODE, lna_en_gpios);
 
 static uint8_t state;
 
@@ -49,21 +51,29 @@ int verify_gpios(void)
 
 	if (!device_is_ready(btldin_0.port)) {LOG_ERR("btldin_0 not ready");return -1;}
 	if (!device_is_ready(btldin_1.port)) {LOG_ERR("btldin_1 not ready");return -1;}
-	if (!device_is_ready(ocxo_nen.port)) {LOG_ERR("ocxo_nen not ready");return -1;}
-	if (!device_is_ready(sep_nen.port )) {LOG_ERR("sep_nen  not ready");return -1;}
-	if (!device_is_ready(pico_nen.port)) {LOG_ERR("pico_nen not ready");return -1;}
+	if (!device_is_ready(inst_pwr.port)) {LOG_ERR("inst_pwr not ready");return -1;}
+	if (!device_is_ready(ocxo_en.port)) {LOG_ERR("ocxo_en not ready");return -1;}
+	if (!device_is_ready(sep_en.port )) {LOG_ERR("sep_en  not ready");return -1;}
+	if (!device_is_ready(pico_en.port)) {LOG_ERR("pico_en not ready");return -1;}
+	if (!device_is_ready(lna_en.port)) {LOG_ERR("lna_en not ready");return -1;}
 
 	/* Set it up */
 	ret = gpio_pin_configure_dt(&btldin_0, GPIO_OUTPUT_ACTIVE);
 	if (ret < 0) {LOG_ERR("Could not configure the btldin_0 GPIO pin: %d", ret);return ret;}
 	ret = gpio_pin_configure_dt(&btldin_1, GPIO_OUTPUT_ACTIVE);
 	if (ret < 0) {LOG_ERR("Could not configure the btldin_1 GPIO pin: %d", ret);return ret;}
-	ret = gpio_pin_configure_dt(&ocxo_nen, GPIO_OUTPUT_ACTIVE);
+	
+	ret = gpio_pin_configure_dt(&inst_pwr, GPIO_OUTPUT_INACTIVE);
+	if (ret < 0) {LOG_ERR("Could not configure the inst_pwr GPIO pin: %d", ret);return ret;}
+
+	ret = gpio_pin_configure_dt(&ocxo_en, GPIO_OUTPUT_INACTIVE);
 	if (ret < 0) {LOG_ERR("Could not configure the btldin_0 GPIO pin: %d", ret);return ret;}
-	ret = gpio_pin_configure_dt(&sep_nen, GPIO_OUTPUT_INACTIVE);
-	if (ret < 0) {LOG_ERR("Could not configure the sep_nen  GPIO pin: %d", ret);return ret;}
-	ret = gpio_pin_configure_dt(&pico_nen, GPIO_OUTPUT_INACTIVE);
-	if (ret < 0) {LOG_ERR("Could not configure the pico_nen GPIO pin: %d", ret);return ret;}
+	ret = gpio_pin_configure_dt(&sep_en, GPIO_OUTPUT_INACTIVE);
+	if (ret < 0) {LOG_ERR("Could not configure the sep_en  GPIO pin: %d", ret);return ret;}
+	ret = gpio_pin_configure_dt(&pico_en, GPIO_OUTPUT_INACTIVE);
+	if (ret < 0) {LOG_ERR("Could not configure the pico_en GPIO pin: %d", ret);return ret;}
+	ret = gpio_pin_configure_dt(&lna_en, GPIO_OUTPUT_INACTIVE);
+	if (ret < 0) {LOG_ERR("Could not configure the lna_en GPIO pin: %d", ret);return ret;}
 	return 0;
 }
 
@@ -72,7 +82,7 @@ uint8_t read_ocxo(void)
 	gpio_flags_t * flag = 0;
 	int ret;
 
-	ret = gpio_pin_get_config_dt(&ocxo_nen, flag);
+	ret = gpio_pin_get_config_dt(&ocxo_en, flag);
 	if (ret < 0) {return 255;}
 	switch (*flag) {
 		case GPIO_OUTPUT_INACTIVE:
@@ -89,7 +99,7 @@ uint8_t read_sep(void)
 	gpio_flags_t * flag = 0;
 	int ret;
 
-	ret = gpio_pin_get_config_dt(&sep_nen, flag);
+	ret = gpio_pin_get_config_dt(&sep_en, flag);
 	if (ret < 0) {return 255;}
 	switch (*flag) {
 		case GPIO_OUTPUT_INACTIVE:
@@ -106,7 +116,24 @@ uint8_t read_pico(void)
 	gpio_flags_t * flag = 0;
 	int ret;
 
-	ret = gpio_pin_get_config_dt(&pico_nen, flag);
+	ret = gpio_pin_get_config_dt(&pico_en, flag);
+	if (ret < 0) {return 255;}
+	switch (*flag) {
+		case GPIO_OUTPUT_INACTIVE:
+			return 0;
+		case GPIO_OUTPUT_ACTIVE:
+			return 1;
+		default:
+			return 254;
+	}
+}
+
+uint8_t read_lna(void)
+{
+	gpio_flags_t * flag = 0;
+	int ret;
+
+	ret = gpio_pin_get_config_dt(&lna_en, flag);
 	if (ret < 0) {return 255;}
 	switch (*flag) {
 		case GPIO_OUTPUT_INACTIVE:
@@ -121,47 +148,25 @@ uint8_t read_pico(void)
 static void handle_can_open_data(void)
 {
     CO_LOCK_OD();
+	uint8_t instrument_power_set = CO_OD_RAM.instrument_power;
 
-	CO_OD_RAM.status = 1;
+	uint8_t oxco_set = CO_OD_RAM.powerup.oxco_power;
+	uint8_t sep_set = CO_OD_RAM.powerup.sep_power;
+	uint8_t pico_set = CO_OD_RAM.powerup.pico_power;
+	uint8_t lna_set = CO_OD_RAM.powerup.lna_power;
 
-	CO_OD_RAM.powerup.ocxo_gpio_state = read_ocxo();
-	CO_OD_RAM.powerup.sep_gpio_state = read_sep();
-	CO_OD_RAM.powerup.pico_gpio_state = read_pico();
-
-	state = CO_OD_RAM.powerup.powerup_state;
-	int bootmd = CO_OD_RAM.powerup.pico_boot_mode;
+	uint8_t bootmd = CO_OD_RAM.powerup.pico_boot_mode;
     CO_UNLOCK_OD();
 
-	switch (state) {
-		case 0:
-			gpio_pin_set_dt(&ocxo_nen, false);
-			gpio_pin_set_dt(&sep_nen, false);
-			gpio_pin_set_dt(&pico_nen, false);
-			return;
-		case 1:
-			gpio_pin_set_dt(&ocxo_nen, true);
-			gpio_pin_set_dt(&sep_nen, false);
-			gpio_pin_set_dt(&pico_nen, false);
-			return;
-		case 2:
-			gpio_pin_set_dt(&ocxo_nen, true);
-			gpio_pin_set_dt(&sep_nen, true);
-			gpio_pin_set_dt(&pico_nen, false);
-			return;
-		case 3:
-			gpio_pin_set_dt(&ocxo_nen, true);
-			gpio_pin_set_dt(&sep_nen, true);
-			gpio_pin_set_dt(&pico_nen, true);
-			return;
-		default:
-			return;
-	}
+	// Converts the uints to bools, incase thats necessary.
+	gpio_pin_set_dt(&inst_pwr, instrument_power_set != 0);
 
-	if (bootmd) {
-		gpio_pin_set_dt(&btldin_0, true);
-	} else {
-		gpio_pin_set_dt(&btldin_0, false);
-	}
+	gpio_pin_set_dt(&ocxo_en, oxco_set != 0);
+	gpio_pin_set_dt(&sep_en, sep_set != 0);
+	gpio_pin_set_dt(&pico_en, pico_set != 0);
+	gpio_pin_set_dt(&lna_en, lna_set != 0);
+
+	gpio_pin_set_dt(&btldin_0, bootmd != 0);
 }
 
 static int handle_bootup(void)
@@ -171,9 +176,8 @@ static int handle_bootup(void)
 	if (ret < 0) {
 		return ret;
 	}
-	state = 0;
 
-	LOG_INF("Starting osiris powerup state machine");
+	LOG_INF("Starting osiris power handling");
 	/* for the sake of simplicity I will be using ints to mark the state. Refer to oresat-configs-esi for the definitions */
 	while (1) {
 		handle_can_open_data();

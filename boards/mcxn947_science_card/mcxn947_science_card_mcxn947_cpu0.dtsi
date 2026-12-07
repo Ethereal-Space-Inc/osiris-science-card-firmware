@@ -61,9 +61,11 @@
 		compatible = "science-card";
 		btldin_1_gpios = <&gpio3 0 GPIO_ACTIVE_HIGH>;	/* out. Set high to boot with the SD card? */
 		btldin_0_gpios = <&gpio3 1 GPIO_ACTIVE_HIGH>;	/* out. Set high to boot with the SD card? */
-		ocxo_no_en_gpios = <&gpio3 15 GPIO_ACTIVE_LOW>;	/* out. Set high to disable oxco */
-		sep_no_en_gpios  = <&gpio3 16 GPIO_ACTIVE_LOW>;	/* out. Set high to disable septentrio */
-		pico_no_en_gpios = <&gpio3 17 GPIO_ACTIVE_LOW>;	/* out. Set high to disable picozed */
+		ocxo_en_gpios = <&gpio3 15 GPIO_ACTIVE_HIGH>;	/* out. Set high to enable oxco */
+		sep_en_gpios  = <&gpio3 16 GPIO_ACTIVE_HIGH>;	/* out. Set high to enable septentrio */
+		pico_en_gpios = <&gpio3 17 GPIO_ACTIVE_HIGH>;	/* out. Set high to enable picozed */
+		lna_en_gpios = <&gpio3 14 GPIO_ACTIVE_HIGH>;	/* out. Set high to enable lna */
+		inst_pwr_gpios = <&gpio3 7 GPIO_ACTIVE_HIGH>;	/* out. Set high give power to the instrument */
 	};
 };
 
